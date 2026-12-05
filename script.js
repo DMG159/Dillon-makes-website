@@ -303,4 +303,21 @@
   if (sent && history.replaceState) {
     history.replaceState(null, "", location.pathname + location.hash);
   }
+
+  // Website offer: count checkout clicks, and thank buyers when Square sends them back with ?paid=...
+  document.querySelectorAll(".offer-btn").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      if (window.gtag) window.gtag("event", "website_offer_click", { offer: btn.getAttribute("data-offer") });
+    });
+  });
+  var paid = new URLSearchParams(location.search).get("paid");
+  var offerStatus = document.getElementById("offer-status");
+  if ((paid === "guide" || paid === "build") && offerStatus) {
+    if (window.gtag) window.gtag("event", "website_offer_paid", { offer: paid });
+    offerStatus.textContent = paid === "guide"
+      ? "Thanks for your purchase! I'll email you the guide within 1 business day."
+      : "Thanks for your purchase! I'll email you within 1 business day to get started on your website.";
+    offerStatus.className = "form-status offer-status success";
+    if (history.replaceState) history.replaceState(null, "", location.pathname + location.hash);
+  }
 })();
