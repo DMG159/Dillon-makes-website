@@ -195,7 +195,7 @@ p { margin: 0 0 1em; }
 .card > p.offer-price span { font-size: 13px; letter-spacing: 0; color: var(--muted); }
 .offer .ticks { margin-bottom: 28px; }
 .offer-btn { margin-top: auto; }
-.offer-note { margin: 16px 0 0; font-size: 13px; color: var(--muted); }
+.offer-note { margin: 16px 0 0; max-width: 960px; font-size: 13px; color: var(--muted); }
 .form-status.offer-status { margin: 0 0 24px; text-align: left; font-size: 14px; }
 .form-status.offer-status:empty { display: none; }
 .statement { font-size: clamp(24px, 2.9vw, 38px); line-height: 1.32; letter-spacing: -0.02em; color: var(--dim); max-width: 1100px; margin: 0; }
